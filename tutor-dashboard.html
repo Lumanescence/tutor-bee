@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tutor Dashboard | TutorBee</title><link rel="stylesheet" href="global.css"><script src="global.js" defer></script></head>
+<body data-page="tutor-dashboard">
+  <!-- Tutor navigation exposes the tools used to manage teaching sessions -->
+  <header class="dashboard-header"><a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="main-nav"><a href="tutor-dashboard.html" aria-current="page">Dashboard</a><a href="my-sessions.html">My Sessions</a><a href="#requests">Requests</a><a href="help.html">Help</a><button class="profile-chip" data-demo-profile>Tutor</button></nav></header>
+  <main class="dashboard-main container">
+    <!-- Tutor welcome panel summarizes the teaching workspace -->
+    <section class="dashboard-welcome"><div><span class="eyebrow">Your teaching space</span><h1>Welcome back, Busy Bee!</h1><p>Manage your requests, upcoming sessions, and tutoring progress.</p></div><a class="button" href="#availability">Update availability</a></section>
+    <!-- Tutor metrics follow the statistics cards in the supplied wireframe -->
+    <section class="metric-grid"><article class="metric-card"><span>📅</span><strong>24</strong><small>Sessions completed</small></article><article class="metric-card"><span>⭐</span><strong>4.9</strong><small>Average rating</small></article><article class="metric-card"><span>🐝</span><strong>12</strong><small>Students helped</small></article><article class="metric-card"><span>⏱️</span><strong>36</strong><small>Teaching hours</small></article></section>
+    <!-- New booking requests can be accepted or declined in this demo interface -->
+    <section class="dashboard-section" id="requests"><div class="section-heading"><div><span class="eyebrow">Needs your attention</span><h2>New session requests</h2></div><span class="status status-pending">2 pending</span></div><div class="request-list">
+      <article class="request-card"><div class="avatar avatar-blue">TS</div><div class="request-info"><h3>Taylor S.</h3><p>Algebra II · Thursday, 4:00 PM</p><small>“I'd like help reviewing quadratic equations.”</small></div><div class="request-actions"><button class="button button-small" data-request-action="accept">Accept</button><button class="button button-small button-outline" data-request-action="decline">Decline</button></div></article>
+      <article class="request-card"><div class="avatar avatar-purple">CL</div><div class="request-info"><h3>Casey L.</h3><p>Geometry · Friday, 3:30 PM</p><small>“Could we go over triangle proofs?”</small></div><div class="request-actions"><button class="button button-small" data-request-action="accept">Accept</button><button class="button button-small button-outline" data-request-action="decline">Decline</button></div></article>
+    </div></section>
+    <!-- Upcoming and past sessions give tutors an at-a-glance schedule -->
+    <div class="dashboard-columns">
+      <section class="panel"><div class="section-heading"><h2>Upcoming sessions</h2><a class="text-link" href="my-sessions.html">View all</a></div><ul class="simple-list"><li><strong>Math with Sam</strong><small>Dec 18 · 4:00 PM · Online</small></li><li><strong>Biology with Riley</strong><small>Dec 19 · 3:30 PM · Library</small></li></ul></section>
+      <section class="panel" id="availability"><div class="section-heading"><h2>My availability</h2><span>🗓️</span></div><p class="muted">Your current schedule</p><div class="availability-chips"><span>Mon · 3–5 PM</span><span>Wed · 3–6 PM</span><span>Fri · 2–5 PM</span></div><button class="button button-outline button-small" data-availability-edit>Manage availability</button></section>
+    </div>
+    <!-- Student progress and tutor rating provide feedback on tutoring impact -->
+    <div class="dashboard-columns">
+      <section class="panel"><div class="section-heading"><h2>Student progress</h2><span>📈</span></div><p>You've helped students complete <strong>24 sessions</strong> this term.</p><div class="progress-track"><span style="width:78%"></span></div><small class="muted">Your monthly goal: 30 sessions</small></section>
+      <section class="panel"><div class="section-heading"><h2>Your rating</h2><span class="rating">★ 4.9</span></div><p class="stars-large">★★★★★</p><p class="muted">Based on 18 student reviews.</p><a class="text-link" href="tutor-profile.html?id=maya">Preview tutor profile →</a></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">🐝 TutorBee</a><div class="footer-links"><a href="search.html">Find a Tutor</a><a href="help.html">Help</a><a href="index.html">Log out</a></div><small>© <span class="current-year">2026</span> TutorBee</small></div></footer>
+</body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Find a Tutor | TutorBee</title><link rel="stylesheet" href="global.css"><script src="global.js" defer></script></head>
+<body data-page="search">
+  <!-- Public navigation lets students move between search and account pages -->
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="main-nav"><a href="index.html">Home</a><a href="search.html" aria-current="page">Find a Tutor</a><a href="my-sessions.html">My Sessions</a><a href="help.html">Help</a><a class="button button-small" href="login.html">Log In</a></nav></header>
+  <main class="container page-main">
+    <!-- Search hero includes keyword search and a matching-quiz shortcut -->
+    <section class="search-hero"><span class="eyebrow">Let's find your match</span><h1>Find a tutor</h1><p>Search for a friendly tutor who can help you reach your goals.</p><form id="tutor-search-form" class="search-bar"><label class="sr-only" for="tutor-search">Search by subject or tutor name</label><span>⌕</span><input id="tutor-search" type="search" placeholder="Search for a subject or tutor name"><button class="button" type="submit">Search</button></form><a class="text-link" href="#filters">Not sure where to start? Try Find Your Buzz →</a></section>
+    <!-- Filter controls narrow the tutor cards by subject, rating, and format -->
+    <section class="search-layout" id="filters">
+      <aside class="filter-panel"><div class="section-heading"><h2>Filters</h2><button class="text-link" type="button" data-clear-filters>Clear</button></div>
+        <label for="subject-filter">Subject</label><select id="subject-filter"><option value="">All subjects</option><option>Math</option><option>English</option><option>Science</option><option>History</option><option>Art</option><option>Computer Science</option></select>
+        <label for="grade-filter">Grade level</label><select id="grade-filter"><option value="">Any grade</option><option>Middle school</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option></select>
+        <label for="rating-filter">Minimum rating</label><select id="rating-filter"><option value="0">Any rating</option><option value="4">4+ stars</option><option value="4.5">4.5+ stars</option></select>
+        <label for="format-filter">Session type</label><select id="format-filter"><option value="">Any format</option><option>Online</option><option>In person</option></select>
+        <label for="availability-filter">Availability</label><select id="availability-filter"><option value="">Any time</option><option>After school</option><option>Weekends</option></select>
+        <button class="button button-full" type="button" data-apply-filters>Apply filters</button>
+      </aside>
+      <!-- Results area is populated from the sample tutor data in global.js -->
+      <section class="results-panel"><div class="section-heading"><div><span class="eyebrow">Your next study buddy</span><h2>Bees for you</h2><p class="muted" id="result-count">Showing all tutors</p></div><label class="sort-label" for="sort-tutors">Sort by <select id="sort-tutors"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="name">Name</option></select></label></div><div id="tutor-results" class="results-grid" aria-live="polite"></div><p class="empty-state" id="no-results" hidden>No tutors match those filters yet. Try changing your search.</p></section>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">🐝 TutorBee</a><div class="footer-links"><a href="signup.html?type=tutor">Become a Tutor</a><a href="help.html">Help & FAQs</a><a href="index.html">Home</a></div><small>© <span class="current-year">2026</span> TutorBee</small></div></footer>
+</body></html>

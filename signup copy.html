@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign Up | TutorBee</title><link rel="stylesheet" href="global.css"><script src="global.js" defer></script></head>
+<body data-page="signup">
+  <!-- Shared header keeps account pages connected to the main site -->
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a><a class="text-link" href="index.html">← Back to home</a></header>
+  <main class="auth-layout container">
+    <section class="auth-intro"><span class="eyebrow">Welcome to the hive</span><h1>Big goals start with a little help.</h1><p>Create your free account to find a tutor or share what you know as a tutor.</p><div class="auth-art">🐝<span>✦</span></div></section>
+    <!-- Account creation form: JavaScript stores a demo account in this browser only -->
+    <section class="form-card">
+      <h2>Create your account</h2><p class="muted">Already have an account? <a href="login.html">Log in</a></p>
+      <form id="signup-form">
+        <label for="signup-name">Full name</label><input id="signup-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="signup-username">Username</label><input id="signup-username" name="username" autocomplete="username" placeholder="Choose a username" required>
+        <label for="signup-role">I want to...</label><select id="signup-role" name="role"><option value="student">Find a tutor (Student)</option><option value="tutor">Become a tutor</option></select>
+        <label for="signup-password">Password</label><input id="signup-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+        <label class="checkbox-label"><input type="checkbox" name="terms" required> I agree to the community guidelines and terms.</label>
+        <button class="button button-full" type="submit">Create account</button><p class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="tiny muted">Demo note: this prototype saves account details in your browser only. Do not use a real password or sensitive personal information.</p>
+    </section>
+  </main>
+  <footer class="simple-footer">© <span class="current-year">2026</span> TutorBee · <a href="help.html">Help & safety</a></footer>
+</body></html>
