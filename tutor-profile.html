@@ -1,17 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tutor Profile | TutorBee</title><link rel="stylesheet" href="global.css"><script src="global.js" defer></script></head>
-<body data-page="profile">
-  <!-- Shared navigation provides a clear return to tutor search -->
-  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a><nav class="main-nav"><a href="search.html">← Back to tutors</a><a href="my-sessions.html">My Sessions</a><a class="button button-small" href="login.html">Log In</a></nav></header>
-  <main class="container page-main">
-    <!-- Tutor summary presents key information before the student requests a session -->
-    <section class="profile-hero panel"><div class="avatar avatar-xl avatar-yellow" id="profile-avatar">MJ</div><div class="profile-summary"><span class="eyebrow">Meet your study bee</span><h1 id="profile-name">Maya Johnson</h1><p id="profile-subjects">Math · Algebra · Geometry</p><div class="rating">★ <span id="profile-rating">4.9</span> <span class="muted">(12 student reviews)</span></div><p id="profile-bio">I enjoy making math feel less intimidating. We'll work through examples together and find a learning approach that works for you.</p><div class="tag-row"><span class="tag">Online</span><span class="tag">In person</span><span class="tag">After school</span></div></div><button class="button favorite-button" data-favorite="maya">♡ Save tutor</button></section>
-    <!-- Profile detail panels describe subjects, experience, and availability -->
-    <div class="profile-columns"><section class="panel"><h2>About this tutor</h2><p id="profile-about">I can help with homework, test preparation, and building confidence in class. I like to break big ideas into smaller steps.</p><h3>Subjects I teach</h3><div class="tag-row"><span class="tag">Algebra</span><span class="tag">Geometry</span><span class="tag">Pre-calculus</span></div><h3>Teaching style</h3><p>Patient explanations, practice problems, and a supportive learning environment.</p></section>
-      <aside class="panel"><h2>Availability</h2><ul class="simple-list"><li><strong>Monday</strong><small>3:00 PM – 5:00 PM</small></li><li><strong>Wednesday</strong><small>3:00 PM – 6:00 PM</small></li><li><strong>Friday</strong><small>3:00 PM – 5:00 PM</small></li></ul><a class="button button-full" href="my-sessions.html#request-session">Request a session</a></aside></div>
-    <!-- Student reviews help visitors understand the tutor experience -->
-    <section class="panel review-panel"><div class="section-heading"><h2>Student reviews</h2><span class="rating">★ 4.9 average</span></div><article class="review"><strong>“Math finally makes sense!”</strong><p>Maya explains things in a way that is easy to follow.</p><small>Student review · ★★★★★</small></article><article class="review"><strong>“Really patient and helpful.”</strong><p>I felt more prepared for my quiz after our session.</p><small>Student review · ★★★★★</small></article></section>
-  </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">🐝 TutorBee</a><a href="help.html">Help & safety</a><small>© <span class="current-year">2026</span> TutorBee</small></div></footer>
-</body></html>
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tutor Profile | TutorBee</title><link rel="stylesheet" href="global.css"><script src="global.js" defer></script>
+  </head>
+  <body data-page="profile">
+    <!-- Shared navigation provides a clear return to tutor search -->
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a>
+      <nav class="main-nav">
+        <a href="search.html">← Back to tutors</a><a href="my-sessions.html">My Sessions</a><a class="button button-small" href="login.html">Log In</a>
+      </nav>
+    </header>
+    <main class="container page-main">
+      <!-- Tutor summary presents key information before the student requests a session -->
+      <section class="profile-hero panel">
+        <div class="avatar avatar-xl avatar-yellow" id="profile-avatar">
+          MJ
+        </div>
+        <div class="profile-summary">
+          <span class="eyebrow">Meet your study bee</span>
+          <h1 id="profile-name">
+            Maya Johnson
+          </h1>
+          <p id="profile-subjects">
+            Math · Algebra · Geometry
+          </p>
+          <div class="rating">
+            ★ <span id="profile-rating">4.9</span> <span class="muted">(12 student reviews)</span>
+          </div>
+          <p id="profile-bio">
+            I enjoy making math feel less intimidating. We'll work through examples together and find a learning approach that works for you.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Online</span><span class="tag">In person</span><span class="tag">After school</span>
+          </div>
+        </div>
+        <button class="button favorite-button" data-favorite="maya">♡ Save tutor</button>
+      </section>
+      <!-- Profile detail panels describe subjects, experience, and availability -->
+      <div class="profile-columns">
+        <section class="panel">
+          <h2>
+            About this tutor
+          </h2>
+          <p id="profile-about">
+            I can help with homework, test preparation, and building confidence in class. I like to break big ideas into smaller steps.
+          </p>
+          <h3>
+            Subjects I teach
+          </h3>
+          <div class="tag-row">
+            <span class="tag">Algebra</span><span class="tag">Geometry</span><span class="tag">Pre-calculus</span>
+          </div>
+          <h3>
+            Teaching style
+          </h3>
+          <p>
+            Patient explanations, practice problems, and a supportive learning environment.
+          </p>
+        </section>
+        <aside class="panel">
+          <h2>
+            Availability
+          </h2>
+          <ul class="simple-list">
+            <li>
+              <strong>Monday</strong><small>3:00 PM – 5:00 PM</small>
+            </li>
+            <li>
+              <strong>Wednesday</strong><small>3:00 PM – 6:00 PM</small>
+            </li>
+            <li>
+              <strong>Friday</strong><small>3:00 PM – 5:00 PM</small>
+            </li>
+          </ul>
+          <a class="button button-full" href="my-sessions.html#request-session">Request a session</a>
+        </aside>
+      </div>
+      <!-- Student reviews help visitors understand the tutor experience -->
+      <section class="panel review-panel">
+        <div class="section-heading">
+          <h2>
+            Student reviews
+          </h2>
+          <span class="rating">★ 4.9 average</span>
+        </div>
+        <article class="review">
+          <strong>“Math finally makes sense!”</strong>
+          <p>
+            Maya explains things in a way that is easy to follow.
+          </p>
+          <small>Student review · ★★★★★</small>
+        </article>
+        <article class="review">
+          <strong>“Really patient and helpful.”</strong>
+          <p>
+            I felt more prepared for my quiz after our session.
+          </p>
+          <small>Student review · ★★★★★</small>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="index.html">🐝 TutorBee</a><a href="help.html">Help & safety</a><small>© <span class="current-year">2026</span> TutorBee</small>
+      </div>
+    </footer>
+  </body>
+</html>

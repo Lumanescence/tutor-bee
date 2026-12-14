@@ -1,125 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TutorBee helps students find friendly, helpful tutors.">
   <title>TutorBee | Find your perfect study bee</title>
   <link rel="stylesheet" href="global.css">
   <script src="global.js" defer></script>
-</head>
-<body data-page="home">
-  <!-- Shared site header: logo and primary navigation -->
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="TutorBee home"><span class="brand-mark">🐝</span><span>TutorBee</span></a>
+  </head>
+  <body data-page="home">
+    <!-- Shared site header: logo and primary navigation -->
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="TutorBee home"><span class="brand-mark">🐝</span><span>TutorBee</span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
       <a href="search.html">Find a Tutor</a>
       <a href="help.html">Help</a>
       <a class="nav-login" href="login.html">Log In</a>
       <a class="button button-small" href="signup.html">Sign Up</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Hero section introduces the service and directs students to tutor search -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <span class="eyebrow">A little help goes a long way</span>
-        <h1>Find your perfect <span class="highlight">study bee.</span></h1>
-        <p>Connect with student tutors, get help with tricky subjects, and feel more confident in class.</p>
-        <div class="button-row">
-          <a class="button" href="search.html">Find Your Bee <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+    <main>
+      <!-- Hero section introduces the service and directs students to tutor search -->
+      <section class="hero container">
+        <div class="hero-copy">
+          <span class="eyebrow">A little help goes a long way</span>
+          <h1>
+            Find your perfect <span class="highlight">study bee.</span>
+          </h1>
+          <p>
+            Connect with student tutors, get help with tricky subjects, and feel more confident in class.
+          </p>
+          <div class="button-row">
+            <a class="button" href="search.html">Find Your Bee <span aria-hidden="true">→</span></a>
           <a class="button button-outline" href="signup.html">Join the Hive</a>
+          </div>
+          <p class="small-note">
+            Friendly support. Flexible sessions. More confident learning.
+          </p>
         </div>
-        <p class="small-note">Friendly support. Flexible sessions. More confident learning.</p>
-      </div>
-      <div class="hero-art" aria-label="Decorative illustration">
-        <div class="sun-shape"></div><div class="hero-bee">🐝</div>
-        <div class="art-note note-one">You can do it!</div>
-        <div class="art-note note-two">Learn together</div>
-        <div class="honeycomb">✦</div>
-      </div>
-    </section>
-
-    <!-- Subject shortcuts help visitors start searching without extra steps -->
-    <section class="section container">
-      <div class="section-heading">
-        <div><span class="eyebrow">Pick a subject</span><h2>Find a subject</h2></div>
-        <a class="text-link" href="search.html">See all subjects →</a>
-      </div>
-      <div class="subject-grid">
-        <a class="subject-tile" href="search.html?subject=Math">➗ <span>Math</span></a>
+        <div class="hero-art" aria-label="Decorative illustration">
+          <div class="sun-shape">
+          </div>
+          <div class="hero-bee">
+            🐝
+          </div>
+          <div class="art-note note-one">
+            You can do it!
+          </div>
+          <div class="art-note note-two">
+            Learn together
+          </div>
+          <div class="honeycomb">
+            ✦
+          </div>
+        </div>
+      </section>
+      <!-- Subject shortcuts help visitors start searching without extra steps -->
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Pick a subject</span>
+            <h2>
+              Find a subject
+            </h2>
+          </div>
+          <a class="text-link" href="search.html">See all subjects →</a>
+        </div>
+        <div class="subject-grid">
+          <a class="subject-tile" href="search.html?subject=Math">➗ <span>Math</span></a>
         <a class="subject-tile" href="search.html?subject=English">📖 <span>English</span></a>
         <a class="subject-tile" href="search.html?subject=Science">🔬 <span>Science</span></a>
         <a class="subject-tile" href="search.html?subject=History">🌎 <span>History</span></a>
         <a class="subject-tile" href="search.html?subject=Art">🎨 <span>Art</span></a>
         <a class="subject-tile" href="search.html?subject=Computer%20Science">💻 <span>Computer Science</span></a>
         <a class="subject-tile subject-other" href="search.html">＋ <span>Other subjects</span></a>
-      </div>
-    </section>
-
-    <!-- Featured tutor cards preview available tutors -->
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">Meet our busy bees</span><h2>Friendly tutors, ready to help</h2></div>
-          <a class="text-link" href="search.html">Browse tutors →</a>
         </div>
-        <div class="tutor-grid" id="featured-tutors">
-          <article class="tutor-card">
-            <div class="avatar avatar-yellow">MJ</div><div class="tutor-card-body">
-              <div class="card-title-row"><h3>Maya Johnson</h3><span class="rating">★ 4.9</span></div>
-              <p>Math · Algebra · Geometry</p><span class="availability">Available after school</span>
+      </section>
+      <!-- Featured tutor cards preview available tutors -->
+      <section class="section section-tint">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Meet our busy bees</span>
+              <h2>
+                Friendly tutors, ready to help
+              </h2>
+            </div>
+            <a class="text-link" href="search.html">Browse tutors →</a>
+          </div>
+          <div class="tutor-grid" id="featured-tutors">
+            <article class="tutor-card">
+              <div class="avatar avatar-yellow">
+                MJ
+              </div>
+              <div class="tutor-card-body">
+                <div class="card-title-row">
+                  <h3>
+                    Maya Johnson
+                  </h3>
+                  <span class="rating">★ 4.9</span>
+                </div>
+                <p>
+                  Math · Algebra · Geometry
+                </p>
+                <span class="availability">Available after school</span>
               <a class="button button-small button-outline" href="tutor-profile.html?id=maya">View profile</a>
-            </div>
-          </article>
-          <article class="tutor-card">
-            <div class="avatar avatar-blue">JK</div><div class="tutor-card-body">
-              <div class="card-title-row"><h3>Jordan Kim</h3><span class="rating">★ 5.0</span></div>
-              <p>Biology · Chemistry</p><span class="availability">Available weekends</span>
+              </div>
+            </article>
+            <article class="tutor-card">
+              <div class="avatar avatar-blue">
+                JK
+              </div>
+              <div class="tutor-card-body">
+                <div class="card-title-row">
+                  <h3>
+                    Jordan Kim
+                  </h3>
+                  <span class="rating">★ 5.0</span>
+                </div>
+                <p>
+                  Biology · Chemistry
+                </p>
+                <span class="availability">Available weekends</span>
               <a class="button button-small button-outline" href="tutor-profile.html?id=jordan">View profile</a>
-            </div>
-          </article>
-          <article class="tutor-card">
-            <div class="avatar avatar-purple">AR</div><div class="tutor-card-body">
-              <div class="card-title-row"><h3>Alex Rivera</h3><span class="rating">★ 4.8</span></div>
-              <p>English · Writing</p><span class="availability">Online sessions</span>
+              </div>
+            </article>
+            <article class="tutor-card">
+              <div class="avatar avatar-purple">
+                AR
+              </div>
+              <div class="tutor-card-body">
+                <div class="card-title-row">
+                  <h3>
+                    Alex Rivera
+                  </h3>
+                  <span class="rating">★ 4.8</span>
+                </div>
+                <p>
+                  English · Writing
+                </p>
+                <span class="availability">Online sessions</span>
               <a class="button button-small button-outline" href="tutor-profile.html?id=alex">View profile</a>
-            </div>
-          </article>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Four-step process: horizontally scrollable on narrow screens -->
-    <section class="section container">
-      <div class="center-heading"><span class="eyebrow">Simple as 1, 2, 3, 4</span><h2>How TutorBee works</h2><p>From finding help to feeling confident, we're here for every step.</p></div>
-      <div class="steps-scroll">
-        <div class="steps-grid">
-          <article class="step-card"><span class="step-number">1</span><h3>Choose your goal</h3><p>Pick the subject or skill you'd like help with.</p></article>
-          <article class="step-card"><span class="step-number">2</span><h3>See who's available</h3><p>Explore tutors and find someone who fits your schedule.</p></article>
-          <article class="step-card"><span class="step-number">3</span><h3>Start learning</h3><p>Request a session and learn at your own pace.</p></article>
-          <article class="step-card"><span class="step-number">4</span><h3>Make progress</h3><p>Keep practicing and celebrate your growth.</p></article>
+      </section>
+      <!-- Four-step process: horizontally scrollable on narrow screens -->
+      <section class="section container">
+        <div class="center-heading">
+          <span class="eyebrow">Simple as 1, 2, 3, 4</span>
+          <h2>
+            How TutorBee works
+          </h2>
+          <p>
+            From finding help to feeling confident, we're here for every step.
+          </p>
         </div>
+        <div class="steps-scroll">
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">1</span>
+              <h3>
+                Choose your goal
+              </h3>
+              <p>
+                Pick the subject or skill you'd like help with.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">2</span>
+              <h3>
+                See who's available
+              </h3>
+              <p>
+                Explore tutors and find someone who fits your schedule.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">3</span>
+              <h3>
+                Start learning
+              </h3>
+              <p>
+                Request a session and learn at your own pace.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">4</span>
+              <h3>
+                Make progress
+              </h3>
+              <p>
+                Keep practicing and celebrate your growth.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Tutor recruitment callout gives tutors a clear path to join -->
+      <section class="join-banner container">
+        <div class="join-emoji">
+          🍯🐝
+        </div>
+        <div>
+          <span class="eyebrow">Share what you know</span>
+          <h2>
+            Become a Bee!
+          </h2>
+          <p>
+            Help another student learn while building your own skills.
+          </p>
+        </div>
+        <a class="button" href="signup.html?type=tutor">Join the Hive</a>
+      </section>
+    </main>
+    <!-- Shared footer links to key pages and support information -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a>
+          <p>
+            Helping students grow, one lesson at a time.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="search.html">Find a Tutor</a><a href="signup.html?type=tutor">Become a Tutor</a><a href="help.html">FAQs & Help</a><a href="help.html#contact">Contact</a>
+        </div>
+        <small>© <span class="current-year">2026</span> TutorBee. All rights reserved.</small>
       </div>
-    </section>
-
-    <!-- Tutor recruitment callout gives tutors a clear path to join -->
-    <section class="join-banner container">
-      <div class="join-emoji">🍯🐝</div><div><span class="eyebrow">Share what you know</span><h2>Become a Bee!</h2><p>Help another student learn while building your own skills.</p></div>
-      <a class="button" href="signup.html?type=tutor">Join the Hive</a>
-    </section>
-  </main>
-
-  <!-- Shared footer links to key pages and support information -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><a class="brand" href="index.html"><span class="brand-mark">🐝</span><span>TutorBee</span></a><p>Helping students grow, one lesson at a time.</p></div>
-      <div class="footer-links"><a href="search.html">Find a Tutor</a><a href="signup.html?type=tutor">Become a Tutor</a><a href="help.html">FAQs & Help</a><a href="help.html#contact">Contact</a></div>
-      <small>© <span class="current-year">2026</span> TutorBee. All rights reserved.</small>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>
