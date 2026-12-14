@@ -1,57 +1,73 @@
-TUTOR BEE WEBSITE — VS CODE PROJECT
-===================================
+TUTOR BEE — FULL-STACK WEBSITE (HTML, CSS, JAVASCRIPT, NODE, SQLITE)
+====================================================================
 
-FILES
------
-index.html              Home page
-signup.html             Student/tutor account creation page
-login.html              Login page
-student-dashboard.html  Student dashboard
-tutor-dashboard.html    Tutor dashboard
-search.html             Tutor search and filters
-tutor-profile.html      Individual tutor profile
-my-sessions.html        Session list and booking request form
-help.html               Help center, FAQs, and contact form
-global.css              Shared styles and responsive layouts
-global.js               Shared JavaScript and sample demo data
+WHAT IS INCLUDED
+----------------
+HTML pages: index, signup, login, student-dashboard, tutor-dashboard,
+search, tutor-profile, my-sessions, help.
+Shared front end: global.css and global.js.
+Backend: server.js (Express API), src/database.js (SQLite schema + sample tutors).
+Database files are created automatically in data/ when the server starts.
 
-HOW TO RUN IN VS CODE
----------------------
-1. Extract the TutorBee folder from the ZIP file.
-2. Open VS Code.
-3. Choose File > Open Folder and select the TutorBee folder.
-4. Open index.html.
-5. If you have the Live Server extension, right-click index.html and choose
-   "Open with Live Server". Otherwise, you can open index.html in a browser.
+REQUIREMENTS
+------------
+Install Node.js 20 or newer. Use VS Code terminal. Internet is needed once
+to install the listed npm packages.
+
+RUN LOCALLY
+-----------
+1. Extract this ZIP and open the TutorBee-FullStack folder in VS Code.
+2. Open Terminal > New Terminal.
+3. Run: npm install
+4. Copy .env.example to a new file named .env.
+5. In .env, replace SESSION_SECRET with a random string at least 32 characters long.
+6. Run: npm run dev  (or npm start)
+7. Open http://localhost:3000 in your browser.
+Do NOT open the HTML file directly or use Live Server: the backend must run.
+
+DATABASE & AUTHENTICATION
+-------------------------
+- SQLite stores registered users, hashed passwords, tutor profiles, favorites,
+  session requests, and session status changes.
+- bcryptjs hashes passwords with a work factor of 12. Plain-text passwords are
+  never written to localStorage or the database.
+- Express sessions use HttpOnly, SameSite cookies and a SQLite session store.
+- Mutating API calls require a session-bound CSRF token.
+- Helmet adds security headers; login/signup have rate limits.
+- Students can request sessions and cancel their own pending/accepted requests.
+- Tutors can see requests addressed to them and accept/decline them.
+- Tutor accounts can be created and are automatically given a starter profile.
+- Sample tutors are seeded into the directory. They are demo profiles, not real people.
 
 DEMO FLOW
----------
-1. Open Sign Up and create a sample student or tutor account.
-2. Log in with the username/email and password you just created.
-3. Student accounts open student-dashboard.html.
-4. Tutor accounts open tutor-dashboard.html.
-5. Use Find a Tutor to search and filter the sample tutor profiles.
-6. Open a tutor profile and save/unsave the tutor.
-7. Use My Sessions to switch session tabs and submit a demo session request.
-8. On the tutor dashboard, accept or decline sample requests.
+----------
+1. Create a student account (password must be at least 10 characters).
+2. Search tutors, open a profile, and request a session.
+3. Create a separate tutor account in another browser/private window.
+4. Tutor dashboard displays requests sent to that tutor and allows responses.
+5. Student dashboard / My Sessions reflects the updated booking status.
 
-IMPORTANT LIMITATIONS
----------------------
-This is a front-end prototype for a school project. It uses sample tutor data
-and browser localStorage. It does not have a real server, database, secure
-authentication, real messaging, real email, or real booking notifications.
-The demo sign-up stores the entered password in localStorage for demonstration
-only. Never use real personal information or a real password in this prototype.
+IMPORTANT LIMITATIONS / BEFORE PUBLIC DEPLOYMENT
+------------------------------------------------
+This is a local full-stack school-project implementation, not a production-ready
+commercial tutoring service. It does not include password-reset email, email
+verification, live chat, payment processing, calendar integrations, file uploads,
+formal tutor identity/background checks, admin moderation, or deployment setup.
+It does not send actual emails. The seeded demo tutors are not login accounts.
 
-For a real service, add a secure backend/database, hashed passwords, account
-verification, role-based access, tutor approval, moderation/reporting, privacy
-protections, and adult/school oversight for users who are minors.
+Because students may be minors, do not collect home addresses, phone numbers,
+school schedules, or other sensitive personal details. Keep communications on a
+supervised platform; arrange any in-person tutoring only through a parent/guardian
+or school-approved process. Do not enable public launch or real-world meetups
+without adult/school oversight, privacy review, and appropriate safeguarding.
 
-PRESENTATION NOTES
-------------------
-Each HTML file contains comments describing its major sections.
-global.css contains comments for the shared palette and layout sections.
-global.js contains comments explaining the interactive behavior.
-The CSS uses the requested colors:
+For a real public launch, use HTTPS, a managed production database, a strong
+secret manager, backups, monitoring, email verification, secure password reset,
+account deletion/export, abuse reporting, moderation, privacy/terms review, and
+security testing. Never commit .env or data/ to GitHub.
+
+COLOR PALETTE & PRESENTATION
+----------------------------
 Main #FAFBB2 | Secondary #5BA8F6 | Accent #F6D35B
 Outline/detail #AA5BF6 | Text #261E03
+HTML, CSS, JavaScript, and database files include comments explaining their roles.

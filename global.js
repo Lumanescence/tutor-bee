@@ -1,249 +1,96 @@
 /* =========================================================
    TUTOR BEE GLOBAL JAVASCRIPT
-   Shared interactions and sample data for the front-end demo.
-   This project uses localStorage for demonstration only.
-   A production website needs a secure backend and database.
+   All page interactions use the Express API. Passwords are sent
+   over HTTP to the server and are never saved in browser storage.
    ========================================================= */
 "use strict";
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+let currentUser=null, csrfToken='';
+$$('.current-year').forEach(el=>el.textContent=new Date().getFullYear());
+$$('.menu-toggle').forEach(button=>button.addEventListener('click',()=>{const nav=button.parentElement.querySelector('.main-nav');const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));}));
 
-// Sample tutor profiles used by the search page and tutor profile page.
-const tutors = [
-  { id: "maya", name: "Maya Johnson", initials: "MJ", subjects: ["Math", "Algebra", "Geometry"], grade: "10th grade", rating: 4.9, format: ["Online", "In person"], availability: "After school", color: "avatar-yellow", bio: "I enjoy making math feel less intimidating. We'll work through examples together and find a learning approach that works for you." },
-  { id: "jordan", name: "Jordan Kim", initials: "JK", subjects: ["Science", "Biology", "Chemistry"], grade: "11th grade", rating: 5.0, format: ["Online"], availability: "Weekends", color: "avatar-blue", bio: "Science is all about asking questions. I like using diagrams, examples, and practice to make tough topics click." },
-  { id: "alex", name: "Alex Rivera", initials: "AR", subjects: ["English", "Writing", "History"], grade: "12th grade", rating: 4.8, format: ["Online", "In person"], availability: "After school", color: "avatar-purple", bio: "I can help you organize essays, understand readings, and feel more confident sharing your ideas." },
-  { id: "sam", name: "Sam Patel", initials: "SP", subjects: ["Math", "Computer Science"], grade: "11th grade", rating: 4.7, format: ["Online"], availability: "Weekends", color: "avatar-yellow", bio: "I enjoy helping students break problems into smaller steps and learn how to solve them independently." },
-  { id: "riley", name: "Riley Chen", initials: "RC", subjects: ["Science", "Math"], grade: "12th grade", rating: 4.9, format: ["In person"], availability: "After school", color: "avatar-blue", bio: "Let's make science and math easier with clear explanations and plenty of practice." },
-  { id: "avery", name: "Avery Brooks", initials: "AB", subjects: ["Art", "English"], grade: "10th grade", rating: 4.6, format: ["Online", "In person"], availability: "Weekends", color: "avatar-purple", bio: "I love helping students develop creative ideas and express them clearly." }
-];
+// Central API helper: includes cookies and CSRF token for every write request.
+async function api(url,options={}){
+ const method=(options.method||'GET').toUpperCase(); const headers={'Content-Type':'application/json',...(options.headers||{})};
+ if(!['GET','HEAD','OPTIONS'].includes(method)){if(!csrfToken){const c=await fetch('/api/csrf',{credentials:'same-origin'});csrfToken=(await c.json()).csrfToken;}headers['X-CSRF-Token']=csrfToken;}
+ const response=await fetch(url,{...options,method,headers,credentials:'same-origin'});
+ let data={};try{data=await response.json();}catch{}
+ if(!response.ok)throw new Error(data.error||'Something went wrong.');
+ if(data.csrfToken)csrfToken=data.csrfToken;
+ return data;
+}
+function showMessage(form,message,isError=false){const target=$('.form-message',form);if(target){target.textContent=message;target.classList.toggle('error',isError);}}
+function initials(name){return name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function requireRole(role){if(!currentUser){location.href='login.html';return false;}if(role&&currentUser.role!==role){location.href=currentUser.role==='tutor'?'tutor-dashboard.html':'student-dashboard.html';return false;}return true;}
 
-// Small helper for safely selecting elements.
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+// Restore the signed-in account from the secure server-side session.
+(async()=>{
+ try{const c=await fetch('/api/csrf',{credentials:'same-origin'});csrfToken=(await c.json()).csrfToken;const me=await api('/api/auth/me');currentUser=me.user;
+  $$('[data-demo-profile]').forEach(el=>{if(currentUser)el.textContent=currentUser.name.split(' ')[0];});
+  $$('[data-logout]').forEach(el=>el.addEventListener('click',async()=>{try{await api('/api/auth/logout',{method:'POST'});location.href='index.html';}catch(e){alert(e.message);}}));
+  const page=document.body.dataset.page;
+  if(['student-dashboard','tutor-dashboard','sessions'].includes(page)&&!currentUser)location.href='login.html';
+  if(page==='student-dashboard'&&currentUser?.role!=='student')location.href='tutor-dashboard.html';
+  if(page==='tutor-dashboard'&&currentUser?.role!=='tutor')location.href='student-dashboard.html';
+  await initializePage(page);
+ }catch(e){console.error(e);}
+})();
 
-// Set the footer year automatically so it does not become outdated.
-$$(".current-year").forEach(el => el.textContent = new Date().getFullYear());
-
-// Mobile navigation toggle opens and closes the menu on smaller screens.
-$$(".menu-toggle").forEach(button => {
-  button.addEventListener("click", () => {
-    const nav = button.parentElement.querySelector(".main-nav");
-    const isOpen = nav.classList.toggle("open");
-    button.setAttribute("aria-expanded", String(isOpen));
-  });
+// SIGN UP: the server validates details and stores a one-way password hash.
+const signupForm=$('#signup-form');
+if(signupForm)signupForm.addEventListener('submit',async event=>{
+ event.preventDefault();const d=Object.fromEntries(new FormData(signupForm));
+ if(d.password.length<10){showMessage(signupForm,'Use a password with at least 10 characters.',true);return;}
+ try{const result=await api('/api/auth/signup',{method:'POST',body:JSON.stringify(d)});currentUser=result.user;showMessage(signupForm,'Your account is ready! Opening your dashboard…');setTimeout(()=>location.href=currentUser.role==='tutor'?'tutor-dashboard.html':'student-dashboard.html',500);}
+ catch(e){showMessage(signupForm,e.message,true);}
+});
+// LOG IN: account lookup and password verification happen only on the server.
+const loginForm=$('#login-form');
+if(loginForm)loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();const d=Object.fromEntries(new FormData(loginForm));
+ try{const result=await api('/api/auth/login',{method:'POST',body:JSON.stringify(d)});currentUser=result.user;showMessage(loginForm,'Welcome back! Opening your dashboard…');setTimeout(()=>location.href=currentUser.role==='tutor'?'tutor-dashboard.html':'student-dashboard.html',450);}
+ catch(e){showMessage(loginForm,e.message,true);}
 });
 
-// Save a small demo account locally. Do not use this pattern for real passwords.
-const signupForm = $("#signup-form");
-if (signupForm) {
-  const roleFromUrl = new URLSearchParams(location.search).get("type");
-  if (roleFromUrl === "tutor") $("#signup-role").value = "tutor";
-  signupForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const data = new FormData(signupForm);
-    const account = {
-      name: data.get("name"),
-      email: data.get("email"),
-      username: data.get("username"),
-      role: data.get("role"),
-      // Demo only: real applications must never store plain-text passwords.
-      password: data.get("password")
-    };
-    localStorage.setItem("tutorbeeDemoAccount", JSON.stringify(account));
-    const message = $(".form-message", signupForm);
-    message.textContent = "Account created for this demo! Taking you to log in…";
-    setTimeout(() => location.href = "login.html", 900);
-  });
+async function getTutors(){const result=await api('/api/tutors');return result.tutors;}
+function tutorCard(tutor,favorites=[]){const article=document.createElement('article');article.className='result-card';article.innerHTML=`<div class="avatar ${escapeHTML(tutor.color)}" aria-hidden="true">${escapeHTML(tutor.initials||initials(tutor.name))}</div><div><h3>${escapeHTML(tutor.name)}</h3><p>${escapeHTML(tutor.subjects.join(' · '))}</p><div class="rating">★ ${Number(tutor.rating).toFixed(1)}</div><small class="muted">${escapeHTML(tutor.availability)} · ${escapeHTML(tutor.format.join(' / '))}</small></div><div class="card-actions"><button class="button button-small button-outline" type="button" data-save-tutor="${escapeHTML(tutor.id)}">${favorites.includes(tutor.id)?'♥ Saved':'♡ Save'}</button><a class="button button-small" href="tutor-profile.html?id=${encodeURIComponent(tutor.id)}">View profile</a></div>`;return article;}
+async function loadFavorites(){if(!currentUser)return [];try{return (await api('/api/favorites')).favorites;}catch{return [];}}
+async function renderSearch(){const results=$('#tutor-results');if(!results)return;const search=$('#tutor-search');const filterIds=['subject-filter','grade-filter','rating-filter','format-filter','availability-filter','sort-tutors'];const filters=Object.fromEntries(filterIds.map(id=>[id,$('#'+id)]));const params=new URLSearchParams(location.search);if(params.has('subject'))filters['subject-filter'].value=params.get('subject');
+ async function render(){try{const query=search.value.trim().toLowerCase();let tutors=await getTutors();tutors=tutors.filter(t=>{const text=(t.name+' '+t.subjects.join(' ')).toLowerCase();return(!query||text.includes(query))&&(!filters['subject-filter'].value||t.subjects.some(s=>s.toLowerCase().includes(filters['subject-filter'].value.toLowerCase())))&&(!filters['grade-filter'].value||t.grade===filters['grade-filter'].value)&&t.rating>=Number(filters['rating-filter'].value||0)&&(!filters['format-filter'].value||t.format.includes(filters['format-filter'].value))&&(!filters['availability-filter'].value||t.availability===filters['availability-filter'].value);});if(filters['sort-tutors'].value==='rating')tutors.sort((a,b)=>b.rating-a.rating);if(filters['sort-tutors'].value==='name')tutors.sort((a,b)=>a.name.localeCompare(b.name));const favs=await loadFavorites();results.replaceChildren(...tutors.map(t=>tutorCard(t,favs)));$('#result-count').textContent=`Showing ${tutors.length} tutor${tutors.length===1?'':'s'}`;$('#no-results').hidden=tutors.length>0;attachFavoriteButtons();}catch(e){results.textContent=e.message;}}
+ $('#tutor-search-form')?.addEventListener('submit',e=>{e.preventDefault();render();});search?.addEventListener('input',render);Object.values(filters).forEach(el=>el?.addEventListener('change',render));$('[data-apply-filters]')?.addEventListener('click',render);$('[data-clear-filters]')?.addEventListener('click',()=>{Object.values(filters).forEach(el=>{if(el)el.value=el.id==='rating-filter'?'0':'';});search.value='';render();});await render();}
+async function attachFavoriteButtons(){for(const button of $$('[data-save-tutor]')){if(button.dataset.bound)continue;button.dataset.bound='1';button.addEventListener('click',async()=>{if(!currentUser){location.href='login.html';return;}try{const r=await api('/api/favorites/'+encodeURIComponent(button.dataset.saveTutor),{method:'POST',body:'{}'});button.textContent=r.saved?'♥ Saved':'♡ Save';}catch(e){alert(e.message);}});}}
+
+// TUTOR PROFILE: fetches the selected profile from the database.
+async function loadProfile(){if(document.body.dataset.page!=='profile')return;const id=new URLSearchParams(location.search).get('id')||'maya';try{const {tutor}=await api('/api/tutors/'+encodeURIComponent(id));$('#profile-avatar').textContent=tutor.initials;$('#profile-avatar').className=`avatar avatar-xl ${tutor.color}`;$('#profile-name').textContent=tutor.name;$('#profile-subjects').textContent=tutor.subjects.join(' · ');$('#profile-rating').textContent=Number(tutor.rating).toFixed(1);$('#profile-bio').textContent=tutor.bio;$('#profile-about').textContent=tutor.bio;const fav=$('[data-favorite]');fav.dataset.favorite=tutor.id;const favs=await loadFavorites();fav.textContent=favs.includes(tutor.id)?'♥ Saved':'♡ Save tutor';fav.addEventListener('click',async()=>{if(!currentUser){location.href='login.html';return;}try{const r=await api('/api/favorites/'+encodeURIComponent(tutor.id),{method:'POST',body:'{}'});fav.textContent=r.saved?'♥ Saved':'♡ Save tutor';}catch(e){alert(e.message);}});const select=$('#session-request-form select[name="tutor"]');if(select)select.innerHTML=`<option value="${escapeHTML(tutor.id)}">${escapeHTML(tutor.name)}</option>`;}catch(e){$('#profile-name').textContent=e.message;}}
+
+// SESSION REQUEST: students send a real booking request to a tutor.
+const requestForm=$('#session-request-form');
+if(requestForm)requestForm.addEventListener('submit',async e=>{e.preventDefault();if(!requireRole('student'))return;const d=Object.fromEntries(new FormData(requestForm));try{const r=await api('/api/sessions',{method:'POST',body:JSON.stringify({tutorId:d.tutor,subject:d.subject,date:d.date,time:d.time,format:d.format,note:d.note||''})});showMessage(requestForm,r.message);requestForm.reset();}catch(err){showMessage(requestForm,err.message,true);}});
+
+// MY SESSIONS: render bookings owned by the logged-in user from SQLite.
+async function renderSessions(){if(document.body.dataset.page!=='sessions')return;const list=$('#session-list');try{const {sessions}=await api('/api/sessions');list.replaceChildren();for(const s of sessions){const row=document.createElement('article');row.className='session-row';row.dataset.status=s.status==='accepted'?'upcoming':s.status;const date=new Date(s.session_date+'T00:00:00');row.innerHTML=`<div class="date-badge"><strong>${date.getDate()}</strong><span>${date.toLocaleString('en-US',{month:'short'}).toUpperCase()}</span></div><div class="session-info"><h3>${escapeHTML(s.subject)} with ${escapeHTML(currentUser.role==='tutor'?s.student_name:s.tutor_name)}</h3><p>${escapeHTML(s.session_date)} · ${escapeHTML(s.session_time)} · ${escapeHTML(s.format)}</p><span class="status ${s.status==='accepted'?'status-confirmed':s.status==='pending'?'status-pending':'status-completed'}">${escapeHTML(s.status)}</span></div>${currentUser.role==='student'&&['pending','accepted'].includes(s.status)?`<button class="button button-small button-outline" data-session-cancel="${escapeHTML(s.id)}">Cancel</button>`:''}`;list.append(row);}$$('[data-session-tab]').forEach(btn=>btn.addEventListener('click',()=>showSessionTab(btn.dataset.sessionTab)));showSessionTab('upcoming');$$('[data-session-cancel]').forEach(btn=>btn.addEventListener('click',async()=>{try{await api('/api/sessions/'+btn.dataset.sessionCancel+'/cancel',{method:'PATCH',body:'{}'});await renderSessions();}catch(e){alert(e.message);}}));}catch(e){list.textContent=e.message;}}
+function showSessionTab(tab){const tabs=$$('[data-session-tab]');tabs.forEach(b=>{const active=b.dataset.sessionTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});let count=0;$$('#session-list .session-row').forEach(row=>{const status=row.dataset.status;row.hidden=tab==='upcoming'?status!=='accepted'&&status!=='upcoming':status!==tab;if(!row.hidden)count++;});$('#sessions-empty').hidden=count>0;}
+
+// TUTOR DASHBOARD: tutors can accept or decline real pending requests.
+async function renderTutorDashboard(){if(document.body.dataset.page!=='tutor-dashboard')return;
+ const profileForm=$('#tutor-profile-form');
+ if(profileForm){try{const {profile}=await api('/api/my-tutor-profile');if(profile){profileForm.elements.subjects.value=profile.subjects.join(', ');profileForm.elements.grade.value=profile.grade;profileForm.elements.format.value=profile.format.join(',');profileForm.elements.availability.value=profile.availability;profileForm.elements.bio.value=profile.bio;}}catch(e){showMessage(profileForm,e.message,true);}
+  profileForm.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(profileForm));try{const r=await api('/api/my-tutor-profile',{method:'PUT',body:JSON.stringify({...d,subjects:d.subjects.split(',').map(x=>x.trim()).filter(Boolean)})});showMessage(profileForm,r.message);}catch(err){showMessage(profileForm,err.message,true);}});
+ }
+ const list=$('.request-list');try{const {sessions}=await api('/api/sessions');const pending=sessions.filter(s=>s.status==='pending');list.replaceChildren();for(const s of pending){const card=document.createElement('article');card.className='request-card';card.innerHTML=`<div class="avatar avatar-blue">${escapeHTML(initials(s.student_name))}</div><div class="request-info"><h3>${escapeHTML(s.student_name)}</h3><p>${escapeHTML(s.subject)} · ${escapeHTML(s.session_date)} · ${escapeHTML(s.session_time)}</p><small>${escapeHTML(s.note||'No note provided.')}</small></div><div class="request-actions"><button class="button button-small" data-request-action="accepted" data-id="${escapeHTML(s.id)}">Accept</button><button class="button button-small button-outline" data-request-action="declined" data-id="${escapeHTML(s.id)}">Decline</button></div>`;list.append(card);}if(!pending.length)list.textContent='No pending requests right now.';$$('[data-request-action][data-id]').forEach(btn=>btn.addEventListener('click',async()=>{try{await api('/api/sessions/'+btn.dataset.id+'/status',{method:'PATCH',body:JSON.stringify({status:btn.dataset.requestAction})});await renderTutorDashboard();}catch(e){alert(e.message);}}));const count=$('.section-heading .status');if(count)count.textContent=`${pending.length} pending`;}catch(e){list.textContent=e.message;}}
+
+// Dashboard header actions and profile editing prompt.
+$$('[data-availability-edit]').forEach(button=>button.addEventListener('click',()=>alert('Tutor profile editing is available from the tutor profile settings in the next project milestone.')));
+async function initializePage(page){
+ if(page==='search')await renderSearch();
+ if(page==='profile')await loadProfile();
+ if(page==='sessions'){
+  const select=$('#session-request-form select[name="tutor"]');
+  if(select){try{const tutors=await getTutors();select.innerHTML='<option value="">Choose a tutor</option>'+tutors.map(t=>`<option value="${escapeHTML(t.id)}">${escapeHTML(t.name)}</option>`).join('');}catch(e){showMessage(requestForm,e.message,true);}}
+  await renderSessions();
+ }
+ if(page==='tutor-dashboard')await renderTutorDashboard();
+ if(page==='student-dashboard'&&currentUser){const name=$('.welcome-name');if(name)name.textContent=currentUser.name;}
 }
-
-// Demo login checks the locally stored account and sends each role to its dashboard.
-const loginForm = $("#login-form");
-if (loginForm) {
-  loginForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const data = new FormData(loginForm);
-    const saved = JSON.parse(localStorage.getItem("tutorbeeDemoAccount") || "null");
-    const entered = data.get("username");
-    const message = $(".form-message", loginForm);
-    if (!saved) {
-      message.textContent = "No demo account found. Please create an account first.";
-      return;
-    }
-    if ((entered === saved.username || entered === saved.email) && data.get("password") === saved.password) {
-      localStorage.setItem("tutorbeeCurrentUser", JSON.stringify({ name: saved.name, role: saved.role }));
-      message.textContent = "Welcome back! Opening your dashboard…";
-      setTimeout(() => location.href = saved.role === "tutor" ? "tutor-dashboard.html" : "student-dashboard.html", 700);
-    } else {
-      message.textContent = "Those details don't match the demo account. Please try again.";
-    }
-  });
-}
-
-// Display the signed-in demo user's first name where a profile chip appears.
-$$("[data-demo-profile]").forEach(el => {
-  const user = JSON.parse(localStorage.getItem("tutorbeeCurrentUser") || "null");
-  if (user) el.textContent = user.name.split(" ")[0];
-});
-
-// Build a tutor result card using the shared sample tutor data.
-function tutorCard(tutor) {
-  const article = document.createElement("article");
-  article.className = "result-card";
-  article.innerHTML = `
-    <div class="avatar ${tutor.color}" aria-hidden="true">${tutor.initials}</div>
-    <div>
-      <h3>${tutor.name}</h3>
-      <p>${tutor.subjects.join(" · ")}</p>
-      <div class="rating">★ ${tutor.rating.toFixed(1)}</div>
-      <small class="muted">${tutor.availability} · ${tutor.format.join(" / ")}</small>
-    </div>
-    <div class="card-actions">
-      <button class="button button-small button-outline" type="button" data-save-tutor="${tutor.id}">♡ Save</button>
-      <a class="button button-small" href="tutor-profile.html?id=${tutor.id}">View profile</a>
-    </div>`;
-  return article;
-}
-
-// Search and filters update results without reloading the page.
-const results = $("#tutor-results");
-if (results) {
-  const searchInput = $("#tutor-search");
-  const filters = {
-    subject: $("#subject-filter"), grade: $("#grade-filter"), rating: $("#rating-filter"),
-    format: $("#format-filter"), availability: $("#availability-filter"), sort: $("#sort-tutors")
-  };
-  const params = new URLSearchParams(location.search);
-  if (params.has("subject")) filters.subject.value = params.get("subject");
-  function renderTutors() {
-    const query = (searchInput.value || "").trim().toLowerCase();
-    let matches = tutors.filter(tutor => {
-      const matchesQuery = !query || tutor.name.toLowerCase().includes(query) || tutor.subjects.join(" ").toLowerCase().includes(query);
-      const matchesSubject = !filters.subject.value || tutor.subjects.some(subject => subject.toLowerCase().includes(filters.subject.value.toLowerCase()));
-      const matchesGrade = !filters.grade.value || tutor.grade === filters.grade.value;
-      const matchesRating = tutor.rating >= Number(filters.rating.value || 0);
-      const matchesFormat = !filters.format.value || tutor.format.includes(filters.format.value);
-      const matchesAvailability = !filters.availability.value || tutor.availability === filters.availability.value;
-      return matchesQuery && matchesSubject && matchesGrade && matchesRating && matchesFormat && matchesAvailability;
-    });
-    if (filters.sort.value === "rating") matches.sort((a,b) => b.rating - a.rating);
-    if (filters.sort.value === "name") matches.sort((a,b) => a.name.localeCompare(b.name));
-    results.replaceChildren(...matches.map(tutorCard));
-    $("#result-count").textContent = `Showing ${matches.length} tutor${matches.length === 1 ? "" : "s"}`;
-    $("#no-results").hidden = matches.length !== 0;
-    attachSaveButtons();
-  }
-  $("#tutor-search-form").addEventListener("submit", event => { event.preventDefault(); renderTutors(); });
-  [ ...Object.values(filters) ].forEach(control => control.addEventListener("change", renderTutors));
-  $("#tutor-search").addEventListener("input", renderTutors);
-  $("[data-apply-filters]").addEventListener("click", renderTutors);
-  $("[data-clear-filters]").addEventListener("click", () => {
-    Object.values(filters).forEach(control => { if (control !== filters.sort) control.value = control === filters.rating ? "0" : ""; });
-    searchInput.value = ""; renderTutors();
-  });
-  renderTutors();
-}
-
-// Favorite buttons save tutor IDs in localStorage for the demo.
-function attachSaveButtons() {
-  $$("[data-save-tutor]").forEach(button => {
-    const saved = JSON.parse(localStorage.getItem("tutorbeeFavorites") || "[]");
-    if (saved.includes(button.dataset.saveTutor)) button.textContent = "♥ Saved";
-    button.addEventListener("click", () => {
-      const current = JSON.parse(localStorage.getItem("tutorbeeFavorites") || "[]");
-      const id = button.dataset.saveTutor;
-      const next = current.includes(id) ? current.filter(item => item !== id) : [...current, id];
-      localStorage.setItem("tutorbeeFavorites", JSON.stringify(next));
-      button.textContent = next.includes(id) ? "♥ Saved" : "♡ Save";
-    }, { once: true });
-  });
-}
-
-// Tutor profile page uses the profile ID in the query string to display the matching tutor.
-if (document.body.dataset.page === "profile") {
-  const id = new URLSearchParams(location.search).get("id") || "maya";
-  const tutor = tutors.find(item => item.id === id) || tutors[0];
-  $("#profile-avatar").textContent = tutor.initials;
-  $("#profile-avatar").className = `avatar avatar-xl ${tutor.color}`;
-  $("#profile-name").textContent = tutor.name;
-  $("#profile-subjects").textContent = tutor.subjects.join(" · ");
-  $("#profile-rating").textContent = tutor.rating.toFixed(1);
-  $("#profile-bio").textContent = tutor.bio;
-  $("#profile-about").textContent = tutor.bio;
-  const favorite = $("[data-favorite]");
-  favorite.dataset.favorite = tutor.id;
-  const saved = JSON.parse(localStorage.getItem("tutorbeeFavorites") || "[]");
-  favorite.textContent = saved.includes(tutor.id) ? "♥ Saved" : "♡ Save tutor";
-  favorite.addEventListener("click", () => {
-    const current = JSON.parse(localStorage.getItem("tutorbeeFavorites") || "[]");
-    const next = current.includes(tutor.id) ? current.filter(item => item !== tutor.id) : [...current, tutor.id];
-    localStorage.setItem("tutorbeeFavorites", JSON.stringify(next));
-    favorite.textContent = next.includes(tutor.id) ? "♥ Saved" : "♡ Save tutor";
-  });
-}
-
-// Tutor request buttons show an immediate local status change for the prototype.
-$$("[data-request-action]").forEach(button => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".request-card");
-    const action = button.dataset.requestAction;
-    const status = document.createElement("span");
-    status.className = `status ${action === "accept" ? "status-confirmed" : "status-completed"}`;
-    status.textContent = action === "accept" ? "Request accepted" : "Request declined";
-    card.querySelector(".request-actions").replaceChildren(status);
-  });
-});
-
-// Demo availability control gives feedback without pretending to save to a server.
-$$("[data-availability-edit]").forEach(button => button.addEventListener("click", () => {
-  alert("Demo: availability editing would open a weekly calendar here.");
-}));
-
-// Session tabs filter the sample bookings by their status.
-const sessionTabs = $$("[data-session-tab]");
-if (sessionTabs.length) {
-  const sessionRows = $$("[data-status]");
-  function showSessionTab(tab) {
-    sessionTabs.forEach(button => {
-      const active = button.dataset.sessionTab === tab;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-selected", String(active));
-    });
-    let visible = 0;
-    sessionRows.forEach(row => {
-      row.hidden = row.dataset.status !== tab;
-      if (!row.hidden) visible++;
-    });
-    $("#sessions-empty").hidden = visible !== 0;
-  }
-  sessionTabs.forEach(button => button.addEventListener("click", () => showSessionTab(button.dataset.sessionTab)));
-  showSessionTab("upcoming");
-}
-
-// Cancel buttons remove a demo booking row from the visible page.
-$$("[data-session-cancel]").forEach(button => button.addEventListener("click", () => {
-  const row = button.closest(".session-row");
-  row.querySelector(".status").textContent = "Cancelled";
-  row.querySelector(".status").className = "status status-completed";
-  button.remove();
-}));
-
-// Session request form saves a non-sensitive demo request locally and shows confirmation.
-const sessionForm = $("#session-request-form");
-if (sessionForm) {
-  sessionForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(sessionForm).entries());
-    const requests = JSON.parse(localStorage.getItem("tutorbeeRequests") || "[]");
-    requests.push(data);
-    localStorage.setItem("tutorbeeRequests", JSON.stringify(requests));
-    $(".form-message", sessionForm).textContent = "Your demo request has been saved in this browser!";
-    sessionForm.reset();
-  });
-}
-
-// Contact form displays a confirmation; connect it to a server to receive real messages.
-const contactForm = $("#contact-form");
-if (contactForm) contactForm.addEventListener("submit", event => {
-  event.preventDefault();
-  $(".form-message", contactForm).textContent = "Thanks! Your demo message has been recorded on this page.";
-  contactForm.reset();
-});
