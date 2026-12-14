@@ -1002,7 +1002,7 @@ input:focus, select:focus, textarea:focus {
 .help-sidebar {
   display: grid;
   gap: 12px;
-  position: sticky;
+  position: relative;
   top: 95px;
 }
 .help-sidebar a {
