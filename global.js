@@ -266,7 +266,12 @@ async function renderSessions() {
       <div class="session-info">
         <h3>${escapeHTML(session.subject)} with ${escapeHTML(otherName)}</h3>
         <p>${escapeHTML(session.date)} · ${escapeHTML(session.time)} · ${escapeHTML(session.format)}</p>
-        <span class="status ${session.status === "accepted" ? "status-confirmed" : session.status === "pending" ? "status-pending" : "status-completed"}">${escapeHTML(session.status)}</span>
+        <span class="status ${
+          session.status === "accepted" ? "status-confirmed" :
+          session.status === "pending" ? "status-pending" :
+          session.status === "cancelled" ? "status-cancelled" :
+          "status-completed"
+        }">${escapeHTML(session.status)}</span>
       </div>
       ${currentUser.role === "student" && ["pending", "accepted"].includes(session.status)
         ? `<button class="button button-small button-outline" data-session-cancel="${escapeHTML(session.id)}">Cancel</button>` : ""}`;

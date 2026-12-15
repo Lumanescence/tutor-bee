@@ -515,7 +515,7 @@ input:focus, select:focus, textarea:focus {
 .form-message {
   min-height: 1.3em;
   margin: 10px 0 0;
-  color: #236c3e;
+  color: #e05252;
   font-size: .88rem;
   font-weight: 700;
 }
@@ -645,6 +645,10 @@ input:focus, select:focus, textarea:focus {
 .status-completed {
   color: #315e89;
   background: #dceeff;
+}
+.status-cancelled {
+  color: #e05252;
+  background: #fce1e7;
 }
 .dashboard-columns {
   display: grid;
