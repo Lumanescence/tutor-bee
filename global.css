@@ -2,6 +2,10 @@
    TUTOR BEE GLOBAL STYLES
    Shared color palette, layout, components, and responsive rules.
    ========================================================= */
+/* =========================================================
+   1. BRAND COLORS AND SHARED DESIGN SETTINGS
+   Used across every TutorBee page.
+   ========================================================= */
 :root {
   --main: #FAFBB2;
   /* Main/background color */
@@ -19,6 +23,10 @@
   --shadow: 0 12px 30px rgba(38, 30, 3, .08);
   --radius: 20px;
 }
+/* =========================================================
+   2. GLOBAL RESET AND BASE PAGE STYLES
+   Sets consistent sizing, typography, links, form controls, and page width across the site.
+   ========================================================= */
 * {
   box-sizing: border-box;
 }
@@ -52,6 +60,10 @@ img {
   width: min(1120px, calc(100% - 40px));
   margin-inline: auto;
 }
+/* =========================================================
+   3. SITE HEADER AND NAVIGATION
+   Shared by the homepage, login, sign-up, search, tutor profile, help, sessions, and dashboard pages.
+   ========================================================= */
 .site-header, .dashboard-header {
   min-height: 76px;
   padding: 12px max(20px, calc((100% - 1120px)/2));
@@ -99,6 +111,10 @@ img {
   padding: 7px 11px;
   font-size: 1.2rem;
 }
+/* =========================================================
+   4. BUTTONS AND SHARED INTERACTIVE ELEMENTS
+   Styles primary, secondary, outline, and navigation buttons used throughout the website.
+   ========================================================= */
 .button {
   display: inline-flex;
   justify-content: center;
@@ -181,6 +197,10 @@ p {
 .muted {
   color: var(--muted);
 }
+/* =========================================================
+   5. HOMEPAGE HERO SECTION
+   Styles the main welcome area and decorative artwork on index.html.
+   ========================================================= */
 .hero {
   display: grid;
   grid-template-columns: 1.08fr .92fr;
@@ -249,6 +269,10 @@ p {
   font-size: 2rem;
   color: var(--detail);
 }
+/* =========================================================
+   6. HOMEPAGE CONTENT SECTIONS
+   Styles the homepage subject categories, how-it-works steps, tutor highlights, and call-to-action areas on index.html.
+   ========================================================= */
 .section {
   padding-block: 60px;
 }
@@ -300,6 +324,10 @@ p {
 .subject-other {
   grid-column: span 2;
 }
+/* =========================================================
+   7. TUTOR CARDS AND PROFILE PREVIEWS
+   Styles tutor cards shown on the homepage, student dashboard, and search results where applicable.
+   ========================================================= */
 .tutor-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -359,6 +387,10 @@ p {
 .avatar-purple {
   background: #e1c4ff;
 }
+/* =========================================================
+   8. HOMEPAGE HOW-IT-WORKS STEPS
+   Styles the horizontally scrollable steps section on index.html.
+   ========================================================= */
 .steps-scroll {
   overflow-x: auto;
   padding: 5px 4px 16px;
@@ -393,6 +425,10 @@ p {
   font-size: .88rem;
   margin-bottom: 0;
 }
+/* =========================================================
+   9. HOMEPAGE JOIN BANNER AND FOOTER
+   Styles the sign-up callout and shared site footer.
+   ========================================================= */
 .join-banner {
   margin-block: 45px 65px;
   padding: 28px 34px;
@@ -439,6 +475,10 @@ p {
   font-size: .86rem;
   font-weight: 650;
 }
+/* =========================================================
+   10. LOGIN AND SIGN-UP PAGE LAYOUT
+   Styles the two-column introduction and form layout on login.html and signup.html.
+   ========================================================= */
 .auth-layout {
   min-height: calc(100vh - 145px);
   display: grid;
@@ -465,6 +505,10 @@ p {
   font-size: 4.5rem;
   box-shadow: 8px 8px 0 rgba(170,91,246,.2);
 }
+/* =========================================================
+   11. FORMS AND REUSABLE PANELS
+   Styles login and sign-up cards, dashboard panels, and other white content panels.
+   ========================================================= */
 .form-card, .panel {
   background: var(--white);
   border: 1.5px solid var(--text);
@@ -512,10 +556,14 @@ input:focus, select:focus, textarea:focus {
 .form-card .button {
   margin-top: 18px;
 }
+/* =========================================================
+   12. FORM FEEDBACK MESSAGES
+   Styles success and error messages on login.html and signup.html and other forms.
+   ========================================================= */
 .form-message {
   min-height: 1.3em;
   margin: 10px 0 0;
-  color: #e05252;
+  color: #236c3e;
   font-size: .88rem;
   font-weight: 700;
 }
@@ -535,6 +583,10 @@ input:focus, select:focus, textarea:focus {
   font-size: .82rem;
   color: var(--muted);
 }
+/* =========================================================
+   13. SIGNED-IN USER LABEL
+   Styles the small user/profile label shown in the shared header on signed-in pages.
+   ========================================================= */
 .profile-chip {
   border: 1px solid var(--line);
   border-radius: 99px;
@@ -542,9 +594,17 @@ input:focus, select:focus, textarea:focus {
   padding: 8px 13px;
   font-weight: 750;
 }
+/* =========================================================
+   14. STUDENT AND TUTOR DASHBOARD LAYOUT
+   Styles the main content spacing on student-dashboard.html and tutor-dashboard.html.
+   ========================================================= */
 .dashboard-main {
   padding-block: 35px 70px;
 }
+/* =========================================================
+   15. DASHBOARD WELCOME CARDS AND QUICK ACTIONS
+   Styles dashboard introductions and shortcut cards on student-dashboard.html and tutor-dashboard.html.
+   ========================================================= */
 .dashboard-welcome {
   display: flex;
   align-items: center;
@@ -589,6 +649,10 @@ input:focus, select:focus, textarea:focus {
 .dashboard-section {
   margin-top: 30px;
 }
+/* =========================================================
+   16. SESSION CARDS AND STATUS LABELS
+   Styles session summaries and booking rows on student-dashboard.html, tutor-dashboard.html, and my-sessions.html.
+   ========================================================= */
 .session-feature, .session-row {
   display: flex;
   align-items: center;
@@ -646,10 +710,17 @@ input:focus, select:focus, textarea:focus {
   color: #315e89;
   background: #dceeff;
 }
+
+/* Cancelled session badge.
+   Used on student-dashboard.html, tutor-dashboard.html, and my-sessions.html. */
 .status-cancelled {
-  color: #e05252;
-  background: #fce1e7;
+  color: #A12D45;
+  background: #FCE1E7;
 }
+/* =========================================================
+   17. DASHBOARD PANELS, PROGRESS, AND ACTIVITY
+   Styles dashboard statistics, activity lists, progress bars, and saved-tutor areas.
+   ========================================================= */
 .dashboard-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -730,6 +801,10 @@ input:focus, select:focus, textarea:focus {
 .compact-tutor-grid .tutor-card {
   box-shadow: none;
 }
+/* =========================================================
+   18. TUTOR DASHBOARD METRICS AND REQUESTS
+   Styles tutor statistics and incoming session request cards on tutor-dashboard.html.
+   ========================================================= */
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -798,6 +873,10 @@ input:focus, select:focus, textarea:focus {
   font-size: 1.6rem;
   letter-spacing: .1em;
 }
+/* =========================================================
+   19. SHARED INNER-PAGE SPACING
+   Sets the main content spacing on search.html, tutor-profile.html, my-sessions.html, and help.html.
+   ========================================================= */
 .page-main {
   padding-block: 45px 70px;
 }
@@ -807,6 +886,10 @@ input:focus, select:focus, textarea:focus {
 .page-heading h1 {
   font-size: clamp(2.4rem, 5vw, 3.7rem);
 }
+/* =========================================================
+   20. TUTOR SEARCH PAGE
+   Styles the search heading, search bar, filters, sorting controls, and tutor result cards on search.html.
+   ========================================================= */
 .search-hero {
   text-align: center;
   padding: 35px 20px 40px;
@@ -916,6 +999,10 @@ input:focus, select:focus, textarea:focus {
   background: white;
   border-radius: 14px;
 }
+/* =========================================================
+   21. TUTOR PROFILE PAGE
+   Styles the tutor introduction, biography, subject details, rating, and profile layout on tutor-profile.html.
+   ========================================================= */
 .profile-hero {
   display: flex;
   align-items: center;
@@ -958,6 +1045,10 @@ input:focus, select:focus, textarea:focus {
 .review small {
   color: var(--muted);
 }
+/* =========================================================
+   22. SESSION TABS AND SESSION REQUEST FORM
+   Styles tabs and booking form elements on tutor-profile.html and session-related pages.
+   ========================================================= */
 .tab-row {
   display: flex;
   gap: 7px;
@@ -997,6 +1088,10 @@ input:focus, select:focus, textarea:focus {
   justify-self: start;
   margin-top: 12px;
 }
+/* =========================================================
+   23. HELP AND FAQ PAGE
+   Styles the help sidebar, FAQ sections, and contact panel on help.html.
+   ========================================================= */
 .help-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -1038,6 +1133,10 @@ input:focus, select:focus, textarea:focus {
 .contact-panel {
   margin-top: 30px;
 }
+/* =========================================================
+   24. ACCESSIBILITY HELPERS
+   Provides visually hidden text for screen readers on all pages.
+   ========================================================= */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1049,6 +1148,10 @@ input:focus, select:focus, textarea:focus {
   white-space: nowrap;
   border: 0;
 }
+/* =========================================================
+   25. TABLET RESPONSIVE STYLES
+   Adjusts homepage, dashboards, search, and profile layouts for medium-width screens.
+   ========================================================= */
 @media (max-width: 800px) {
   .hero {
     gap: 25px;
@@ -1081,6 +1184,10 @@ input:focus, select:focus, textarea:focus {
     margin-left: auto;
   }
 }
+/* =========================================================
+   26. MOBILE RESPONSIVE STYLES
+   Adjusts navigation, forms, dashboards, search, sessions, profile, and help layouts for phones.
+   ========================================================= */
 @media (max-width: 620px) {
   .container {
     width: min(100% - 28px, 1120px);
